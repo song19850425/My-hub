@@ -1,3 +1,17 @@
+# My-hub · 环境与碳数据工具集
+
+本仓库的 GitHub Pages 上运行着三组相互独立的站点：
+
+| 站点 | 入口 | 说明 |
+|---|---|---|
+| **AI 智能碳汇管理平台（CCER）** | <https://song19850425.github.io/My-hub/> | 碳汇项目可行性初筛、方法学索引、9 省 58 个县区潜力分析 |
+| 灰灯实验室 AI 鉴定台 | <https://song19850425.github.io/My-hub/greylight-lab/> | 水生生物 AI 鉴定离线演示 |
+| 制动踏板纵向力试验 | <https://song19850425.github.io/My-hub/brake-pedal-test/> | 单页交互试验 |
+
+碳汇平台源码位于 `gh-pages` 分支根目录；本分支（`main`）存放鉴定台源码。
+
+---
+
 # 灰灯实验室 AI 鉴定台
 
 水生生物 AI 鉴定平台离线演示站 · 苹果官网简约风配色 · 无需联网即可运行全部功能。
