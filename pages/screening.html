@@ -69,7 +69,7 @@ border-radius:var(--brand-radius-md);cursor:pointer;font-size:14px;transition:al
 <option value="mangrove">红树林营造</option>
 <option value="forest-mgmt">森林经营</option>
 </select>
-<p class="hint">森林经营碳汇方法学尚未发布，选择后将给出储备建议。</p>
+<p class="hint">乔木林经营碳汇方法学已于 2026-11-09 发布，存量乔木林可申报。</p>
 </div>
 
 <div class="field">
@@ -151,6 +151,11 @@ style="background:var(--brand-primary);color:var(--brand-primary-foreground);">
 <div id="rRisks"></div>
 </div>
 
+<button id="btnReport" class="w-full py-3.5 rounded-lg text-base font-bold mb-4 transition-opacity hover:opacity-90"
+style="background:var(--brand-primary-dark);color:#fff;box-shadow:0 4px 14px rgba(15,118,110,.25);">
+生成初筛意见书 · 可打印 / 可转发
+</button>
+
 <div class="rounded-lg p-6 border text-center" style="background:linear-gradient(120deg,#FFFBEB,#FEF3C7);border-color:#FCD34D;">
 <h3 class="text-base font-bold mb-2" style="color:#92400E;">想要一份正式的可行性评估？</h3>
 <p class="text-sm mb-4" style="color:#B45309;">把你的测算结果发给我们，48 小时内给你一对一的详细评估与开发路径建议。</p>
@@ -165,7 +170,7 @@ style="background:#D97706;color:#fff;">
 <!-- 方法学与口径说明 -->
 <section class="rounded-lg p-5 border text-xs leading-loose" style="background:var(--brand-card);border-color:var(--brand-border);color:var(--brand-muted-foreground);">
 <h3 class="text-sm font-bold mb-2" style="color:var(--brand-foreground);">口径说明</h3>
-<p>1. 方法学依据生态环境部公开发布：CCER-14-001-V01 造林碳汇（含竹林，修订中）、CCER-14-002-V01 红树林营造；森林经营碳汇方法学尚未出台。</p>
+<p>1. 方法学依据生态环境部公开文件：CCER-14-001-V02 造林碳汇（2026-10-10 发布 V02，含竹林造林）、CCER-14-002-V02 红树林营造（2026-10-10 发布 V02）、CCER-13-001-V01 乔木林经营碳汇（2026-11-09 发布）。14-003 为滨海盐沼、14-004 为海草床、14-005 为淤地坝，均非竹林或草地。</p>
 <p>2. 增汇系数默认值为行业交流参考值（南方人工林约 1.0、北方约 0.8 吨/亩/年），可在上方自行调整；实际碳汇量以审定机构核定为准。</p>
 <p>3. CCER 单价默认取全国温室气体自愿减排交易市场官方最新成交均价（每日更新），可在上方自行修改。</p>
 <p>4. 本工具为初步匡算，不构成项目开发承诺；正式开发需完成基线调查、项目设计文件（PDD）编制及第三方审定，周期约 12–18 个月。</p>
@@ -214,10 +219,10 @@ p.classList.add('on');
 });
 
 var METHODS = {
-afforest: { code:'CCER-14-001-V01', name:'造林碳汇', status:'已发布', ok:true},
-bamboo: { code:'CCER-14-001-V01', name:'造林碳汇（含竹林）', status:'修订中（新增竹林测算方法）', ok:true},
-mangrove: { code:'CCER-14-002-V01', name:'红树林营造', status:'已发布', ok:true},
-'forest-mgmt': { code:'—', name:'森林经营碳汇', status:'方法学尚未出台', ok:false}
+afforest: { code:'CCER-14-001-V02', name:'造林碳汇', status:'现行有效', ok:true},
+bamboo: { code:'CCER-14-001-V02', name:'造林碳汇（含竹林）', status:'现行有效', ok:true},
+mangrove: { code:'CCER-14-002-V02', name:'红树林营造', status:'现行有效', ok:true},
+'forest-mgmt': { code:'CCER-13-001-V01', name:'乔木林经营碳汇', status:'现行有效', ok:true}
 };
 var TYPE_LABEL = { afforest:'人工造林', bamboo:'竹林开发', mangrove:'红树林营造', 'forest-mgmt':'森林经营'};
 
@@ -238,11 +243,7 @@ if (!dateStr){ alert('请选择造林 / 开工时间。'); return;}
 var m = METHODS[type], risks = [], level, vTitle, vDesc, vColor, vBg, vBorder;
 
 // 结论判定
-if (!m.ok){
-level = 'wait';
-vTitle = '方法学尚未出台，建议先做资源储备';
-vDesc = '森林经营碳汇方法学目前尚未发布，暂无法申请 CCER 项目登记。建议先完成林地资源清查与权属确权，方法学发布后第一时间启动。';
-} else if (type === 'mangrove' && region === 'north'){
+if (type === 'mangrove' && region === 'north'){
 level = 'no';
 vTitle = '暂不建议：红树林不适宜北方';
 vDesc = '红树林仅分布于南方沿海，北方区域不具备红树林营造的自然条件。';
@@ -290,10 +291,10 @@ document.getElementById('rMethod').innerHTML =
 + '<p class="mt-2" style="color:var(--brand-muted-foreground);">项目类型：' + TYPE_LABEL[type] + ' · 区域：' + (region === 'south'? '南方': '北方') + ' · 面积：' + area.toLocaleString() + ' 亩</p>';
 
 // 风险
-if (!m.ok) risks.push(['info', '方法学缺口：森林经营碳汇方法学出台前，存量林只能做资源储备，无法产生可登记的减排量。']);
+if (type === 'forest-mgmt') risks.push(['warn', '经营类测算口径：乔木林经营的碳汇量取决于基线林分状态与经营强度，此处按面积 × 增汇系数粗估，实际须以基线调查与作业设计为准。']);
 if (type === 'mangrove' && region === 'south') risks.push(['info', '红树林项目需符合海洋生态保护相关规划，用海、用林审批是前置条件。']);
 if (level!== 'no' && level!== 'wait'){
-risks.push(['warn', '额外性论证：需证明项目活动在没有 CCER 收益的情况下不会发生，这是审定环节的核心。']);
+risks.push(['warn', '额外性要求：是否需要额外性论证及具体论证方式，以所适用方法学正文为准。']);
 risks.push(['warn', '开发周期：从基线调查到首期减排量签发约 12–18 个月，需预留第三方审定、核查费用预算。']);
 risks.push(['info', '价格波动：CCER 价格受供需与政策影响，' + (liveDate? '当前官方均价 ' + livePrice.toFixed(2) + ' 元/吨（' + liveDate + '）': '请以上方填写的单价') + '，签约时建议关注锁价机制。']);
 }
@@ -324,6 +325,19 @@ var body = encodeURIComponent(
 '我的联系方式（电话/微信）：'
 );
 document.getElementById('ctaMail').href = 'mailto:jinghao.song@gmail.com?subject=' + subject + '&body=' + body;
+
+// 生成初筛意见书
+var btnReport = document.getElementById('btnReport');
+btnReport.onclick = function(){
+var q = 't=' + encodeURIComponent(type)
++ '&r=' + encodeURIComponent(region)
++ '&a=' + encodeURIComponent(area)
++ '&q=' + encodeURIComponent(rate)
++ '&ti=' + (titleOk? '1': '0')
++ '&d=' + encodeURIComponent(dateStr)
++ '&p=' + encodeURIComponent(price.toFixed(2));
+window.open('screening-report.html#' + q, '_blank');
+};
 
 var res = document.getElementById('result');
 res.classList.add('show');

@@ -553,8 +553,8 @@ body {
                 <div class="flex items-center gap-3 px-2 py-2 rounded-md" style="background:rgba(255,255,255,0.04);">
                     <div class="w-8 h-8 rounded-full flex items-center justify-center text-xs font-semibold flex-shrink-0" style="background:var(--brand-primary);color:var(--brand-primary-foreground);">管</div>
                     <div class="min-w-0">
-                        <p class="text-xs font-medium truncate">管理员</p>
-                        <p class="text-xs truncate" style="color:#64748B;">admin@ccer.cn</p>
+                        <p class="text-xs font-medium truncate">演示账号</p>
+                        <p class="text-xs truncate" style="color:#64748B;">demo · 非真实账户</p>
                     </div>
                 </div>
             </div>
@@ -621,13 +621,13 @@ body {
                         </div>
                         <div class="rounded-lg p-5 border transition-shadow hover:shadow-sm" style="background:var(--brand-card);border-color:var(--brand-border);">
                             <div class="flex items-center justify-between mb-2">
-                                <span class="text-xs font-medium" style="color:var(--brand-muted-foreground);">AI识别精度</span>
+                                <span class="text-xs font-medium" style="color:var(--brand-muted-foreground);">样地复核一致率（演示）</span>
                                 <div class="w-9 h-9 rounded-lg flex items-center justify-center" style="background:var(--brand-primary-light);">
                                     <i data-lucide="target" class="w-4 h-4" style="color:var(--brand-primary);"></i>
                                 </div>
                             </div>
                             <p class="text-2xl font-bold" style="color:var(--brand-foreground);">96.8<span class="text-lg font-medium" style="color:var(--brand-primary);">%</span></p>
-                            <p class="text-xs mt-1" style="color:var(--brand-muted-foreground);">基于 ResNet-50 遥感识别模型</p>
+                            <p class="text-xs mt-1" style="color:var(--brand-muted-foreground);">遥感影像 + 样地抽检（演示数据）</p>
                         </div>
                         <div class="rounded-lg p-5 border transition-shadow hover:shadow-sm" style="background:var(--brand-card);border-color:var(--brand-border);">
                             <div class="flex items-center justify-between mb-2">
@@ -653,7 +653,7 @@ body {
                                     <h2 class="text-sm font-semibold" style="color:var(--brand-foreground);">碳汇量预测</h2>
                                     <p class="text-xs mt-0.5" style="color:var(--brand-muted-foreground);">未来12个月 AI 预测趋势（含置信区间）</p>
                                 </div>
-                                <span class="text-xs px-2 py-1 rounded" style="background:var(--brand-primary-light);color:var(--brand-primary);">CCER-14-001-V01</span>
+                                <span class="text-xs px-2 py-1 rounded" style="background:var(--brand-primary-light);color:var(--brand-primary);">CCER-14-001-V02</span>
                             </div>
                             <div class="relative" style="height:300px;">
                                 <canvas id="predictionChart"></canvas>
@@ -884,7 +884,7 @@ body {
 
                     <!-- Footer -->
                     <footer class="text-center py-4">
-                        <p class="text-xs" style="color:var(--brand-muted-foreground);">AI智能碳汇管理平台 v1.0 | AI模型: ResNet-50 遥感识别 | 方法学: CCER-14-001-V01</p>
+                        <p class="text-xs" style="color:var(--brand-muted-foreground);">AI智能碳汇管理平台 v1.0 | 监测方法: 遥感影像 + 样地复核 | 方法学: CCER-14-001-V02</p>
                     </footer>
                 </div>
 
@@ -985,7 +985,7 @@ body {
                             </div>
                             <div>
                                 <h2 class="text-sm font-semibold" style="color:var(--brand-foreground);">AI遥感识别</h2>
-                                <p class="text-xs" style="color:var(--brand-muted-foreground);">基于ResNet-50模型进行树种分类与面积识别</p>
+                                <p class="text-xs" style="color:var(--brand-muted-foreground);">基于遥感影像进行树种分类与面积识别，辅以样地复核</p>
                             </div>
                         </div>
 
@@ -1231,7 +1231,7 @@ body {
                                     <div><span style="color:var(--brand-muted-foreground);">项目名称：</span><span style="color:var(--brand-foreground);font-weight:500;" id="report-project-name">福建三明造林碳汇项目</span></div>
                                     <div><span style="color:var(--brand-muted-foreground);">报告期间：</span><span style="color:var(--brand-foreground);font-weight:500;">2025.06 - 2026.05</span></div>
                                     <div><span style="color:var(--brand-muted-foreground);">监测方法：</span><span style="color:var(--brand-foreground);font-weight:500;">AI遥感识别 + 样地校验</span></div>
-                                    <div><span style="color:var(--brand-muted-foreground);">AI模型：</span><span style="color:var(--brand-foreground);font-weight:500;">ResNet-50</span></div>
+                                    <div><span style="color:var(--brand-muted-foreground);">监测方法：</span><span style="color:var(--brand-foreground);font-weight:500;">遥感 + 样地复核</span></div>
                                 </div>
                             </div>
                             <table class="data-table" style="background:var(--brand-card);">
@@ -1240,7 +1240,7 @@ body {
                                 </thead>
                                 <tbody>
                                     <tr><td style="font-weight:600;color:var(--brand-foreground);">监测面积</td><td style="color:var(--brand-foreground);">856.3</td><td style="color:var(--brand-muted-foreground);">公顷</td></tr>
-                                    <tr><td style="font-weight:600;color:var(--brand-foreground);">AI识别精度</td><td style="color:var(--brand-foreground);">96.8</td><td style="color:var(--brand-muted-foreground);">%</td></tr>
+                                    <tr><td style="font-weight:600;color:var(--brand-foreground);">样地复核一致率（演示）</td><td style="color:var(--brand-foreground);">96.8</td><td style="color:var(--brand-muted-foreground);">%</td></tr>
                                     <tr><td style="font-weight:600;color:var(--brand-foreground);">总生物量</td><td style="color:var(--brand-foreground);">87,454</td><td style="color:var(--brand-muted-foreground);">t</td></tr>
                                     <tr><td style="font-weight:600;color:var(--brand-foreground);">总碳储量</td><td style="color:var(--brand-foreground);">41,103</td><td style="color:var(--brand-muted-foreground);">t C</td></tr>
                                     <tr><td style="font-weight:600;color:var(--brand-foreground);">CO2当量</td><td style="color:var(--brand-foreground);">150,711</td><td style="color:var(--brand-muted-foreground);">t CO2e</td></tr>
@@ -1248,7 +1248,7 @@ body {
                                 </tbody>
                             </table>
                             <div class="mt-4 p-4 rounded-md" style="background:var(--brand-card);">
-                                <p class="text-xs leading-relaxed" style="color:var(--brand-muted-foreground);">本项目通过AI遥感技术结合ResNet-50深度学习模型，对福建三明造林碳汇项目区域进行了全面监测。监测期间未发现重大碳汇逆转事件，项目碳汇量稳定增长。建议继续按年度开展遥感监测，重点关注项目边界变化与病虫害风险。</p>
+                                <p class="text-xs leading-relaxed" style="color:var(--brand-muted-foreground);">本项目通过遥感影像结合地面样地复核，对福建三明造林碳汇项目区域进行了全面监测。监测期间未发现重大碳汇逆转事件，项目碳汇量稳定增长。建议继续按年度开展遥感监测，重点关注项目边界变化与病虫害风险。</p>
                             </div>
                         </div>
                         <!-- Action Buttons -->
@@ -1895,7 +1895,7 @@ body {
             var progress = 0;
             var statuses = [
                 { threshold: 0, text: '正在加载卫星影像...' },
-                { threshold: 25, text: 'ResNet-50模型推理中...' },
+                { threshold: 25, text: '遥感影像解析中...' },
                 { threshold: 50, text: '树种分类中...' },
                 { threshold: 90, text: '识别完成' }
             ];
@@ -2153,7 +2153,7 @@ body {
 
         // ===== Tab 4: Report Management =====
         var reportsData = [
-            { id: 'CCER-RPT-2026-001', name: '福建三明造林碳汇项目', type: '年度监测报告', period: '2025.06-2026.05', date: '2026-06-15', status: '已审核', area: '856.3', accuracy: '96.8%', biomass: '87,454', carbon: '41,103', co2: '150,711', annual: '15,071', summary: '本项目通过AI遥感技术结合ResNet-50深度学习模型，对福建三明造林碳汇项目区域进行了全面监测。监测期间未发现重大碳汇逆转事件，项目碳汇量稳定增长。建议继续按年度开展遥感监测，重点关注项目边界变化与病虫害风险。' },
+            { id: 'CCER-RPT-2026-001', name: '福建三明造林碳汇项目', type: '年度监测报告', period: '2025.06-2026.05', date: '2026-06-15', status: '已审核', area: '856.3', accuracy: '演示', biomass: '87,454', carbon: '41,103', co2: '150,711', annual: '15,071', summary: '本项目通过遥感影像结合地面样地复核，对福建三明造林碳汇项目区域进行了全面监测。监测期间未发现重大碳汇逆转事件，项目碳汇量稳定增长。建议继续按年度开展遥感监测，重点关注项目边界变化与病虫害风险。' },
             { id: 'CCER-RPT-2026-002', name: '云南普洱森林经营项目', type: '年度监测报告', period: '2025.06-2026.05', date: '2026-06-15', status: '待审核', area: '1,240.5', accuracy: '95.2%', biomass: '102,330', carbon: '48,095', co2: '176,349', annual: '17,635', summary: '本项目通过AI遥感技术对云南普洱森林经营项目区域进行了全面监测。监测期间发现局部区域NDVI指数略有下降，疑似受旱季影响。建议加强旱季监测频次，关注植被恢复情况。' },
             { id: 'CCER-RPT-2026-003', name: '四川凉山竹林碳汇项目', type: '季度报告', period: '2026.04-2026.06', date: '2026-07-10', status: '已审核', area: '620.8', accuracy: '97.3%', biomass: '38,520', carbon: '18,104', co2: '66,382', annual: '8,298', summary: '本季度监测显示四川凉山竹林碳汇项目区域竹林长势良好，新竹面积增加15.6公顷。AI识别模型检测到松材线虫病预警信号，已通知项目方进行实地核查。' },
             { id: 'CCER-RPT-2026-004', name: '浙江安吉竹林项目', type: '变化检测报告', period: '2026.07', date: '2026-08-01', status: '生成中', area: '—', accuracy: '—', biomass: '—', carbon: '—', co2: '—', annual: '—', summary: '报告生成中，请稍候查看。' },
@@ -2212,7 +2212,7 @@ body {
             h += '<thead><tr><th>监测指标</th><th>数值</th><th>单位</th></tr></thead>';
             h += '<tbody>';
             h += '<tr><td style="font-weight:600;color:var(--brand-foreground);">监测面积</td><td style="color:var(--brand-foreground);">' + r.area + '</td><td style="color:var(--brand-muted-foreground);">公顷</td></tr>';
-            h += '<tr><td style="font-weight:600;color:var(--brand-foreground);">AI识别精度</td><td style="color:var(--brand-foreground);">' + r.accuracy + '</td><td style="color:var(--brand-muted-foreground);">%</td></tr>';
+            h += '<tr><td style="font-weight:600;color:var(--brand-foreground);">样地复核一致率（演示）</td><td style="color:var(--brand-foreground);">' + r.accuracy + '</td><td style="color:var(--brand-muted-foreground);">%</td></tr>';
             h += '<tr><td style="font-weight:600;color:var(--brand-foreground);">总生物量</td><td style="color:var(--brand-foreground);">' + r.biomass + '</td><td style="color:var(--brand-muted-foreground);">t</td></tr>';
             h += '<tr><td style="font-weight:600;color:var(--brand-foreground);">总碳储量</td><td style="color:var(--brand-foreground);">' + r.carbon + '</td><td style="color:var(--brand-muted-foreground);">t C</td></tr>';
             h += '<tr><td style="font-weight:600;color:var(--brand-foreground);">CO2当量</td><td style="color:var(--brand-foreground);">' + r.co2 + '</td><td style="color:var(--brand-muted-foreground);">t CO2e</td></tr>';

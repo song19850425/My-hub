@@ -61,7 +61,14 @@ body {
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
 }
-    </style>
+    
+/* —— 方法学卡片：窄列防拆字 —— */
+.methodology-card > div:first-child{flex-wrap:wrap;row-gap:8px;}
+.methodology-card > div:first-child > span{flex-shrink:0;white-space:nowrap;}
+.methodology-card > div:first-child span[style*="letter-spacing"]{white-space:nowrap;}
+.methodology-card > div:nth-child(4){flex-wrap:wrap;row-gap:6px;}
+.methodology-card > div:nth-child(4) > span{white-space:nowrap;}
+</style>
     <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4.3.1/dist/index.global.js"></script>
     <script src="https://unpkg.com/lucide@1.8.0/dist/umd/lucide.min.js"></script>
     <style type="text/tailwindcss">
@@ -569,8 +576,8 @@ body {
                 <div style="display:flex;align-items:center;gap:8px;">
                     <div style="width:28px;height:28px;border-radius:50%;background-color:var(--brand-muted);display:flex;align-items:center;justify-content:center;font-size:12px;color:var(--brand-muted-foreground);">管</div>
                     <div>
-                        <div style="font-size:13px;font-weight:500;color:var(--brand-foreground);">管理员</div>
-                        <div style="font-size:11px;color:var(--brand-muted-foreground);">admin@ccer.cn</div>
+                        <div style="font-size:13px;font-weight:500;color:var(--brand-foreground);">演示账号</div>
+                        <div style="font-size:11px;color:var(--brand-muted-foreground);">demo · 非真实账户</div>
                     </div>
                 </div>
             </div>
@@ -601,29 +608,29 @@ body {
                         <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:16px;">
                             <div>
                                 <h2 style="font-size:16px;font-weight:700;color:var(--brand-foreground);margin:0 0 4px 0;">碳汇方法学</h2>
-                                <p style="font-size:13px;color:var(--brand-muted-foreground);margin:0;">CCER 现行及修订中方法学，点击查看完整内容</p>
+                                <p style="font-size:13px;color:var(--brand-muted-foreground);margin:0;">生态环境部已发布的林草与生态碳汇方法学，点击查看适用范围与合格性条件</p>
                             </div>
-                            <span style="font-size:12px;color:var(--brand-muted-foreground);">共 4 项</span>
+                            <span style="font-size:12px;color:var(--brand-muted-foreground);">共 6 项</span>
                         </div>
 
                         <div style="display:grid;grid-template-columns:repeat(2,1fr);gap:16px;">
-                            <!-- Card 1: CCER-14-001-V01 Highlighted -->
+                            <div style="display:grid;grid-template-columns:repeat(2,1fr);gap:16px;">
+<!-- Card 001: 造林碳汇 -->
                             <div class="methodology-card highlighted" onclick="showDetail('001')">
                                 <div style="display:flex;align-items:flex-start;justify-content:space-between;margin-bottom:12px;">
                                     <div style="display:flex;align-items:center;gap:8px;">
                                         <i data-lucide="tree-pine" style="width:20px;height:20px;color:var(--brand-primary);"></i>
-                                        <span style="font-size:11px;font-weight:600;color:var(--brand-muted-foreground);letter-spacing:0.5px;">CCER-14-001-V01</span>
+                                        <span style="font-size:11px;font-weight:600;color:var(--brand-muted-foreground);letter-spacing:0.5px;">CCER-14-001-V02</span>
                                     </div>
-                                    <span class="status-badge warning">
-                                        <i data-lucide="alert-circle"></i>
-                                        修订中
+                                    <span class="status-badge success">
+                                        <i data-lucide="check-circle"></i>
+                                        现行有效
                                     </span>
                                 </div>
                                 <h3 style="font-size:15px;font-weight:700;color:var(--brand-foreground);margin:0 0 6px 0;">造林碳汇方法学</h3>
-                                <p style="font-size:13px;color:var(--brand-muted-foreground);margin:0 0 14px 0;line-height:1.6;">适用于以增加碳汇为主要目的的造林活动，包括防护林、用材林等造林项目。修订征求意见稿已发布。</p>
+                                <p style="font-size:13px;color:var(--brand-muted-foreground);margin:0 0 14px 0;line-height:1.6;">适用于乔木、竹子和灌木造林，含防护林、特种用途林、用材林；不含经济林、非林地通道绿化和城镇村及工矿用地绿化。</p>
                                 <div style="display:flex;align-items:center;gap:16px;font-size:12px;color:var(--brand-muted-foreground);">
-                                    <span style="display:flex;align-items:center;gap:4px;"><i data-lucide="calendar" style="width:13px;height:13px;"></i>2024年发布</span>
-                                    <span style="display:flex;align-items:center;gap:4px;"><i data-lucide="file-edit" style="width:13px;height:13px;"></i>2026年修订</span>
+                                    <span style="display:flex;align-items:center;gap:4px;"><i data-lucide="calendar" style="width:13px;height:13px;"></i>2023-10-24 首发</span><span style="display:flex;align-items:center;gap:4px;"><i data-lucide="file-edit" style="width:13px;height:13px;"></i>2026-10-10 更新至 V02</span>
                                 </div>
                                 <a href="javascript:void(0)" onclick="event.stopPropagation();showDetail('001')" style="display:inline-flex;align-items:center;gap:4px;margin-top:14px;font-size:13px;font-weight:600;color:var(--brand-primary);text-decoration:none;">
                                     查看详情
@@ -631,22 +638,22 @@ body {
                                 </a>
                             </div>
 
-                            <!-- Card 2: 森林经营碳汇 -->
-                            <div class="methodology-card" onclick="showDetail('002')">
+<!-- Card 002: 乔木林经营碳汇 -->
+                            <div class="methodology-card highlighted" onclick="showDetail('002')">
                                 <div style="display:flex;align-items:flex-start;justify-content:space-between;margin-bottom:12px;">
                                     <div style="display:flex;align-items:center;gap:8px;">
                                         <i data-lucide="trees" style="width:20px;height:20px;color:var(--brand-primary);"></i>
-                                        <span style="font-size:11px;font-weight:600;color:var(--brand-muted-foreground);letter-spacing:0.5px;">CCER-14-002-V01</span>
+                                        <span style="font-size:11px;font-weight:600;color:var(--brand-muted-foreground);letter-spacing:0.5px;">CCER-13-001-V01</span>
                                     </div>
                                     <span class="status-badge success">
                                         <i data-lucide="check-circle"></i>
                                         现行有效
                                     </span>
                                 </div>
-                                <h3 style="font-size:15px;font-weight:700;color:var(--brand-foreground);margin:0 0 6px 0;">森林经营碳汇方法学</h3>
-                                <p style="font-size:13px;color:var(--brand-muted-foreground);margin:0 0 14px 0;line-height:1.6;">适用于通过森林经营措施增加碳汇的项目活动，包括抚育间伐、补植补造等经营措施。</p>
+                                <h3 style="font-size:15px;font-weight:700;color:var(--brand-foreground);margin:0 0 6px 0;">乔木林经营碳汇方法学</h3>
+                                <p style="font-size:13px;color:var(--brand-muted-foreground);margin:0 0 14px 0;line-height:1.6;">适用于现有乔木林的经营增汇（抚育间伐、补植补造、林分改造等）。“森林经营”类项目自此有正式 CCER 方法学可用。</p>
                                 <div style="display:flex;align-items:center;gap:16px;font-size:12px;color:var(--brand-muted-foreground);">
-                                    <span style="display:flex;align-items:center;gap:4px;"><i data-lucide="calendar" style="width:13px;height:13px;"></i>2024年发布</span>
+                                    <span style="display:flex;align-items:center;gap:4px;"><i data-lucide="calendar" style="width:13px;height:13px;"></i>2026-11-09 发布</span><span style="display:flex;align-items:center;gap:4px;"><i data-lucide="sparkles" style="width:13px;height:13px;"></i>存量林首适用</span>
                                 </div>
                                 <a href="javascript:void(0)" onclick="event.stopPropagation();showDetail('002')" style="display:inline-flex;align-items:center;gap:4px;margin-top:14px;font-size:13px;font-weight:600;color:var(--brand-primary);text-decoration:none;">
                                     查看详情
@@ -654,8 +661,31 @@ body {
                                 </a>
                             </div>
 
-                            <!-- Card 3: 竹林碳汇 -->
+<!-- Card 003: 红树林营造 -->
                             <div class="methodology-card" onclick="showDetail('003')">
+                                <div style="display:flex;align-items:flex-start;justify-content:space-between;margin-bottom:12px;">
+                                    <div style="display:flex;align-items:center;gap:8px;">
+                                        <i data-lucide="waves" style="width:20px;height:20px;color:var(--brand-primary);"></i>
+                                        <span style="font-size:11px;font-weight:600;color:var(--brand-muted-foreground);letter-spacing:0.5px;">CCER-14-002-V02</span>
+                                    </div>
+                                    <span class="status-badge success">
+                                        <i data-lucide="check-circle"></i>
+                                        现行有效
+                                    </span>
+                                </div>
+                                <h3 style="font-size:15px;font-weight:700;color:var(--brand-foreground);margin:0 0 6px 0;">红树林营造方法学</h3>
+                                <p style="font-size:13px;color:var(--brand-muted-foreground);margin:0 0 14px 0;line-height:1.6;">适用于宜林滩涂上的红树林营造项目，需符合海洋生态保护红线与用海用地政策。</p>
+                                <div style="display:flex;align-items:center;gap:16px;font-size:12px;color:var(--brand-muted-foreground);">
+                                    <span style="display:flex;align-items:center;gap:4px;"><i data-lucide="calendar" style="width:13px;height:13px;"></i>2023-10-24 首发</span><span style="display:flex;align-items:center;gap:4px;"><i data-lucide="file-edit" style="width:13px;height:13px;"></i>2026-10-10 更新至 V02</span>
+                                </div>
+                                <a href="javascript:void(0)" onclick="event.stopPropagation();showDetail('003')" style="display:inline-flex;align-items:center;gap:4px;margin-top:14px;font-size:13px;font-weight:600;color:var(--brand-primary);text-decoration:none;">
+                                    查看详情
+                                    <i data-lucide="chevron-right" style="width:14px;height:14px;"></i>
+                                </a>
+                            </div>
+
+<!-- Card 004: 滨海盐沼植被修复 -->
+                            <div class="methodology-card" onclick="showDetail('004')">
                                 <div style="display:flex;align-items:flex-start;justify-content:space-between;margin-bottom:12px;">
                                     <div style="display:flex;align-items:center;gap:8px;">
                                         <i data-lucide="sprout" style="width:20px;height:20px;color:var(--brand-primary);"></i>
@@ -666,22 +696,22 @@ body {
                                         现行有效
                                     </span>
                                 </div>
-                                <h3 style="font-size:15px;font-weight:700;color:var(--brand-foreground);margin:0 0 6px 0;">竹林碳汇方法学</h3>
-                                <p style="font-size:13px;color:var(--brand-muted-foreground);margin:0 0 14px 0;line-height:1.6;">适用于以竹类植物为主要经营对象的造林和经营项目，涵盖毛竹、丛生竹等主要竹种。</p>
+                                <h3 style="font-size:15px;font-weight:700;color:var(--brand-foreground);margin:0 0 6px 0;">滨海盐沼植被修复方法学</h3>
+                                <p style="font-size:13px;color:var(--brand-muted-foreground);margin:0 0 14px 0;line-height:1.6;">适用于滨海盐沼退化生境的植被修复增汇项目，核心碳库为土壤有机碳与植被生物量。</p>
                                 <div style="display:flex;align-items:center;gap:16px;font-size:12px;color:var(--brand-muted-foreground);">
-                                    <span style="display:flex;align-items:center;gap:4px;"><i data-lucide="calendar" style="width:13px;height:13px;"></i>2024年发布</span>
+                                    <span style="display:flex;align-items:center;gap:4px;"><i data-lucide="calendar" style="width:13px;height:13px;"></i>已发布</span><span style="display:flex;align-items:center;gap:4px;"><i data-lucide="map-pin" style="width:13px;height:13px;"></i>滨海区域适用</span>
                                 </div>
-                                <a href="javascript:void(0)" onclick="event.stopPropagation();showDetail('003')" style="display:inline-flex;align-items:center;gap:4px;margin-top:14px;font-size:13px;font-weight:600;color:var(--brand-primary);text-decoration:none;">
+                                <a href="javascript:void(0)" onclick="event.stopPropagation();showDetail('004')" style="display:inline-flex;align-items:center;gap:4px;margin-top:14px;font-size:13px;font-weight:600;color:var(--brand-primary);text-decoration:none;">
                                     查看详情
                                     <i data-lucide="chevron-right" style="width:14px;height:14px;"></i>
                                 </a>
                             </div>
 
-                            <!-- Card 4: 草地碳汇 -->
-                            <div class="methodology-card" onclick="showDetail('004')">
+<!-- Card 005: 海草床植被修复 -->
+                            <div class="methodology-card" onclick="showDetail('005')">
                                 <div style="display:flex;align-items:flex-start;justify-content:space-between;margin-bottom:12px;">
                                     <div style="display:flex;align-items:center;gap:8px;">
-                                        <i data-lucide="leaf" style="width:20px;height:20px;color:var(--brand-primary);"></i>
+                                        <i data-lucide="droplet" style="width:20px;height:20px;color:var(--brand-primary);"></i>
                                         <span style="font-size:11px;font-weight:600;color:var(--brand-muted-foreground);letter-spacing:0.5px;">CCER-14-004-V01</span>
                                     </div>
                                     <span class="status-badge success">
@@ -689,12 +719,35 @@ body {
                                         现行有效
                                     </span>
                                 </div>
-                                <h3 style="font-size:15px;font-weight:700;color:var(--brand-foreground);margin:0 0 6px 0;">草地碳汇方法学</h3>
-                                <p style="font-size:13px;color:var(--brand-muted-foreground);margin:0 0 14px 0;line-height:1.6;">适用于通过草地管理措施增加草地生态系统碳储量的项目，包括退化草原修复等。</p>
+                                <h3 style="font-size:15px;font-weight:700;color:var(--brand-foreground);margin:0 0 6px 0;">海草床植被修复方法学</h3>
+                                <p style="font-size:13px;color:var(--brand-muted-foreground);margin:0 0 14px 0;line-height:1.6;">适用于海草床退化生境的修复增汇项目，需同步满足海洋生态与用海管理要求。</p>
                                 <div style="display:flex;align-items:center;gap:16px;font-size:12px;color:var(--brand-muted-foreground);">
-                                    <span style="display:flex;align-items:center;gap:4px;"><i data-lucide="calendar" style="width:13px;height:13px;"></i>2024年发布</span>
+                                    <span style="display:flex;align-items:center;gap:4px;"><i data-lucide="calendar" style="width:13px;height:13px;"></i>已发布</span><span style="display:flex;align-items:center;gap:4px;"><i data-lucide="map-pin" style="width:13px;height:13px;"></i>滨海区域适用</span>
                                 </div>
-                                <a href="javascript:void(0)" onclick="event.stopPropagation();showDetail('004')" style="display:inline-flex;align-items:center;gap:4px;margin-top:14px;font-size:13px;font-weight:600;color:var(--brand-primary);text-decoration:none;">
+                                <a href="javascript:void(0)" onclick="event.stopPropagation();showDetail('005')" style="display:inline-flex;align-items:center;gap:4px;margin-top:14px;font-size:13px;font-weight:600;color:var(--brand-primary);text-decoration:none;">
+                                    查看详情
+                                    <i data-lucide="chevron-right" style="width:14px;height:14px;"></i>
+                                </a>
+                            </div>
+
+<!-- Card 006: 淤地坝碳汇 -->
+                            <div class="methodology-card" onclick="showDetail('006')">
+                                <div style="display:flex;align-items:flex-start;justify-content:space-between;margin-bottom:12px;">
+                                    <div style="display:flex;align-items:center;gap:8px;">
+                                        <i data-lucide="mountain" style="width:20px;height:20px;color:var(--brand-primary);"></i>
+                                        <span style="font-size:11px;font-weight:600;color:var(--brand-muted-foreground);letter-spacing:0.5px;">CCER-14-005-V01</span>
+                                    </div>
+                                    <span class="status-badge success">
+                                        <i data-lucide="check-circle"></i>
+                                        现行有效
+                                    </span>
+                                </div>
+                                <h3 style="font-size:15px;font-weight:700;color:var(--brand-foreground);margin:0 0 6px 0;">淤地坝碳汇方法学</h3>
+                                <p style="font-size:13px;color:var(--brand-muted-foreground);margin:0 0 14px 0;line-height:1.6;">适用于淤地坝建设与管护形成的碳汇，主要面向黄土高原等重点水土流失治理区域。</p>
+                                <div style="display:flex;align-items:center;gap:16px;font-size:12px;color:var(--brand-muted-foreground);">
+                                    <span style="display:flex;align-items:center;gap:4px;"><i data-lucide="calendar" style="width:13px;height:13px;"></i>已发布</span><span style="display:flex;align-items:center;gap:4px;"><i data-lucide="map-pin" style="width:13px;height:13px;"></i>黄土高原适用</span>
+                                </div>
+                                <a href="javascript:void(0)" onclick="event.stopPropagation();showDetail('006')" style="display:inline-flex;align-items:center;gap:4px;margin-top:14px;font-size:13px;font-weight:600;color:var(--brand-primary);text-decoration:none;">
                                     查看详情
                                     <i data-lucide="chevron-right" style="width:14px;height:14px;"></i>
                                 </a>
@@ -702,123 +755,107 @@ body {
                         </div>
                     </section>
 
-                    <!-- Revision Timeline Section -->
+                    <!-- Version Timeline Section -->
                     <section id="revision-timeline" style="margin-bottom:32px;">
                         <div style="display:flex;align-items:center;gap:10px;margin-bottom:16px;">
                             <div style="width:4px;height:20px;border-radius:2px;background-color:var(--brand-primary);"></div>
                             <div>
-                                <h2 style="font-size:16px;font-weight:700;color:var(--brand-foreground);margin:0;">CCER-14-001-V01 修订历程</h2>
-                                <p style="font-size:12px;color:var(--brand-muted-foreground);margin:0;">造林碳汇方法学修订动态</p>
+                                <h2 style="font-size:16px;font-weight:700;color:var(--brand-foreground);margin:0;">方法学发布与版本演进</h2>
+                                <p style="font-size:12px;color:var(--brand-muted-foreground);margin:0;">按生态环境部公开文件梳理</p>
                             </div>
                         </div>
 
                         <div style="background-color:var(--brand-card);border:1px solid var(--brand-border);border-radius:var(--brand-radius-md);padding:24px;">
-                            <!-- 2024 -->
                             <div class="timeline-item">
                                 <div class="timeline-dot"></div>
                                 <div style="display:flex;align-items:flex-start;justify-content:space-between;margin-bottom:4px;">
                                     <div style="display:flex;align-items:center;gap:8px;">
                                         <i data-lucide="git-commit" style="width:16px;height:16px;color:var(--brand-muted-foreground);"></i>
-                                        <span style="font-weight:600;font-size:14px;color:var(--brand-foreground);">2024年</span>
+                                        <span style="font-weight:600;font-size:14px;color:var(--brand-foreground);">2023-10-24</span>
                                     </div>
                                     <span class="status-badge success">已完成</span>
                                 </div>
-                                <p style="font-size:13px;color:var(--brand-muted-foreground);margin:4px 0 0 0;line-height:1.5;">方法学正式发布实施，确立造林碳汇项目开发的基本框架和技术规范。</p>
+                                <p style="font-size:13px;color:var(--brand-muted-foreground);margin:4px 0 0 0;line-height:1.5;">首批 4 项方法学发布，含造林碳汇（CCER-14-001-V01）、红树林营造（CCER-14-002-V01）、并网光热发电、并网海上风力发电。</p>
                             </div>
 
-                            <!-- 2025 -->
                             <div class="timeline-item">
                                 <div class="timeline-dot"></div>
                                 <div style="display:flex;align-items:flex-start;justify-content:space-between;margin-bottom:4px;">
                                     <div style="display:flex;align-items:center;gap:8px;">
                                         <i data-lucide="git-branch" style="width:16px;height:16px;color:var(--brand-muted-foreground);"></i>
-                                        <span style="font-weight:600;font-size:14px;color:var(--brand-foreground);">2025年</span>
+                                        <span style="font-weight:600;font-size:14px;color:var(--brand-foreground);">2026-06-26</span>
                                     </div>
                                     <span class="status-badge success">已完成</span>
                                 </div>
-                                <p style="font-size:13px;color:var(--brand-muted-foreground);margin:4px 0 0 0;line-height:1.5;">面向全社会公开征集修订意见，收集行业专家、项目业主及审定核查机构反馈。</p>
+                                <p style="font-size:13px;color:var(--brand-muted-foreground);margin:4px 0 0 0;line-height:1.5;">造林碳汇、红树林营造修订征求意见稿公开征求意见（环办便函〔2026〕212 号）。</p>
                             </div>
 
-                            <!-- 2026 Current -->
                             <div class="timeline-item current">
                                 <div class="timeline-dot"></div>
                                 <div style="display:flex;align-items:flex-start;justify-content:space-between;margin-bottom:4px;">
                                     <div style="display:flex;align-items:center;gap:8px;">
-                                        <i data-lucide="file-edit" style="width:16px;height:16px;color:var(--brand-primary);"></i>
-                                        <span style="font-weight:600;font-size:14px;color:var(--brand-primary);">2026年</span>
+                                        <i data-lucide="file-check" style="width:16px;height:16px;color:var(--brand-primary);"></i>
+                                        <span style="font-weight:600;font-size:14px;color:var(--brand-primary);">2026-10-10</span>
                                     </div>
-                                    <span class="status-badge warning">进行中</span>
+                                    <span class="status-badge success">已发布</span>
                                 </div>
-                                <p style="font-size:13px;color:var(--brand-muted-foreground);margin:4px 0 0 0;line-height:1.5;">修订征求意见稿正式发布，面向社会公开征求意见，包含四项核心修订要点。</p>
+                                <p style="font-size:13px;color:var(--brand-muted-foreground);margin:4px 0 0 0;line-height:1.5;">造林碳汇（CCER-14-001-V02）、红树林营造（CCER-14-002-V02）正式发布，项目申报应按 V02 执行。</p>
                             </div>
 
-                            <!-- 2026 Q4 -->
-                            <div class="timeline-item">
+                            <div class="timeline-item current">
                                 <div class="timeline-dot"></div>
                                 <div style="display:flex;align-items:flex-start;justify-content:space-between;margin-bottom:4px;">
                                     <div style="display:flex;align-items:center;gap:8px;">
-                                        <i data-lucide="check-circle" style="width:16px;height:16px;color:var(--brand-muted-foreground);"></i>
-                                        <span style="font-weight:600;font-size:14px;color:var(--brand-foreground);">2026年 Q4</span>
+                                        <i data-lucide="sparkles" style="width:16px;height:16px;color:var(--brand-primary);"></i>
+                                        <span style="font-weight:600;font-size:14px;color:var(--brand-primary);">2026-11-09</span>
                                     </div>
-                                    <span class="status-badge" style="background-color:rgba(59,130,246,0.1);color:var(--state-info);">预计</span>
+                                    <span class="status-badge" style="background-color:rgba(13,148,136,0.12);color:var(--brand-primary-dark);">新增</span>
                                 </div>
-                                <p style="font-size:13px;color:var(--brand-muted-foreground);margin:4px 0 0 0;line-height:1.5;">预计完成修订并正式发布新版本方法学，为造林碳汇项目开发提供更便捷的技术路径。</p>
+                                <p style="font-size:13px;color:var(--brand-muted-foreground);margin:4px 0 0 0;line-height:1.5;">乔木林经营碳汇（CCER-13-001-V01）发布（环办气候函〔2026〕428 号），存量乔木林经营项目具备申报路径。</p>
                             </div>
                         </div>
                     </section>
 
-                    <!-- Key Changes Section -->
+                    <!-- Practice Notes Section -->
                     <section style="margin-bottom:32px;">
                         <div style="display:flex;align-items:center;gap:10px;margin-bottom:16px;">
                             <div style="width:4px;height:20px;border-radius:2px;background-color:var(--brand-primary);"></div>
                             <div>
-                                <h2 style="font-size:16px;font-weight:700;color:var(--brand-foreground);margin:0;">核心修订要点</h2>
-                                <p style="font-size:12px;color:var(--brand-muted-foreground);margin:0;">CCER-14-001-V01 修订征求意见稿关键变化</p>
+                                <h2 style="font-size:16px;font-weight:700;color:var(--brand-foreground);margin:0;">口径与实务提醒</h2>
+                                <p style="font-size:12px;color:var(--brand-muted-foreground);margin:0;">方法学误用是项目驳回的高频原因</p>
                             </div>
                         </div>
 
                         <div style="display:grid;grid-template-columns:repeat(2,1fr);gap:16px;">
-                            <!-- Change 1 -->
                             <div class="change-card">
-                                <div class="change-card-icon">
-                                    <i data-lucide="check-circle"></i>
-                                </div>
+                                <div class="change-card-icon"><i data-lucide="list-checks"></i></div>
                                 <div>
-                                    <h3 style="font-size:14px;font-weight:700;color:var(--brand-foreground);margin:0 0 4px 0;">免额外性论证</h3>
-                                    <p style="font-size:13px;color:var(--brand-muted-foreground);margin:0;line-height:1.5;">大幅降低项目开发门槛，免除繁琐的额外性论证流程，显著减少项目前期准备时间和成本投入。</p>
+                                    <h3 style="font-size:14px;font-weight:700;color:var(--brand-foreground);margin:0 0 4px 0;">编号别记混</h3>
+                                    <p style="font-size:13px;color:var(--brand-muted-foreground);margin:0;line-height:1.5;">14-001 造林、14-002 红树林、14-003 滨海盐沼、14-004 海草床、14-005 淤地坝；13-001 为乔木林经营。14-003 不是竹林，14-004 不是草地。</p>
                                 </div>
                             </div>
 
-                            <!-- Change 2 -->
                             <div class="change-card">
-                                <div class="change-card-icon">
-                                    <i data-lucide="map-pin"></i>
-                                </div>
+                                <div class="change-card-icon"><i data-lucide="git-compare"></i></div>
                                 <div>
-                                    <h3 style="font-size:14px;font-weight:700;color:var(--brand-foreground);margin:0 0 4px 0;">非林地绿化纳入</h3>
-                                    <p style="font-size:13px;color:var(--brand-muted-foreground);margin:0;line-height:1.5;">道路绿化、矿山修复造林等非林地绿化项目均可纳入开发范围，拓宽碳汇项目适用场景。</p>
+                                    <h3 style="font-size:14px;font-weight:700;color:var(--brand-foreground);margin:0 0 4px 0;">版本按 V02 执行</h3>
+                                    <p style="font-size:13px;color:var(--brand-muted-foreground);margin:0;line-height:1.5;">造林碳汇与红树林营造已于 2026-10-10 更新至 V02，新申报项目应按 V02 编制项目设计文件。</p>
                                 </div>
                             </div>
 
-                            <!-- Change 3 -->
                             <div class="change-card">
-                                <div class="change-card-icon">
-                                    <i data-lucide="bar-chart-3"></i>
-                                </div>
+                                <div class="change-card-icon"><i data-lucide="trees"></i></div>
                                 <div>
-                                    <h3 style="font-size:14px;font-weight:700;color:var(--brand-foreground);margin:0 0 4px 0;">缺省值简化</h3>
-                                    <p style="font-size:13px;color:var(--brand-muted-foreground);margin:0;line-height:1.5;">监测参数采用缺省值体系，大幅降低现场监测成本和技术门槛，使中小型项目更易实施。</p>
+                                    <h3 style="font-size:14px;font-weight:700;color:var(--brand-foreground);margin:0 0 4px 0;">存量乔木林可申报了</h3>
+                                    <p style="font-size:13px;color:var(--brand-muted-foreground);margin:0;line-height:1.5;">乔木林经营碳汇（13-001）已于 2026-11-09 发布，抚育间伐、补植补造等经营措施可据此设计项目。</p>
                                 </div>
                             </div>
 
-                            <!-- Change 4 -->
                             <div class="change-card">
-                                <div class="change-card-icon">
-                                    <i data-lucide="package"></i>
-                                </div>
+                                <div class="change-card-icon"><i data-lucide="file-search"></i></div>
                                 <div>
-                                    <h3 style="font-size:14px;font-weight:700;color:var(--brand-foreground);margin:0 0 4px 0;">新增木竹产品碳库</h3>
-                                    <p style="font-size:13px;color:var(--brand-muted-foreground);margin:0;line-height:1.5;">将木竹产品碳库纳入碳汇计量范围，扩大碳汇核算边界，提升项目碳汇计量完整性和收益。</p>
+                                    <h3 style="font-size:14px;font-weight:700;color:var(--brand-foreground);margin:0 0 4px 0;">参数以正文为准</h3>
+                                    <p style="font-size:13px;color:var(--brand-muted-foreground);margin:0;line-height:1.5;">本平台只做适用性索引，碳库选择、缺省参数、监测频次一律以方法学正文及附录为准，不作转述。</p>
                                 </div>
                             </div>
                         </div>
@@ -845,269 +882,336 @@ body {
     // ===== Methodology detail data =====
     const methodologyData = {
         '001': {
-            code: 'CCER-14-001-V01',
+            code: 'CCER-14-001-V02',
             title: '造林碳汇方法学',
-            status: '修订中',
-            statusType: 'warning',
+            status: '现行有效',
+            statusType: 'success',
             icon: 'tree-pine',
-            publishDate: '2024年',
-            revisionDate: '2026年（修订征求意见稿）',
+            publishDate: '2023-10-24（V01）',
+            revisionDate: '2026-10-10（V02）',
             department: '生态环境部',
             docType: 'CCER 方法学',
-            version: 'V01',
-            isRevision: true,
+            version: 'V02',
+            isRevision: false,
 
-            overview: '本方法学规定了以增加碳汇为主要目的的造林活动所产生的碳汇量的核算方法。适用于2024年1月1日之后实施的造林项目，项目活动开始前土地为非林地状态（连续时间不少于5年）。修订版征求意见稿进一步降低了项目开发门槛，扩展了适用范围。',
+            overview: '本方法学规定了以增加碳汇为主要目的的造林活动所产生的碳汇量核算方法。V01 随首批 4 项方法学于 2023-10-24 发布；修订征求意见稿于 2026-06-26 公开征求意见，V02 于 2026-10-10 正式发布。新申报项目应按 V02 执行。',
 
             scope: [
-                '以增加碳汇为主要目的的造林活动，包括防护林、用材林、薪炭林、经济林等',
-                '修订稿新增：道路绿化造林、矿山修复造林等非林地绿化项目可纳入开发',
-                '项目活动开始前，项目所在土地为非林地，且连续非林地状态不少于5年',
-                '造林活动符合国家或地方关于国土空间规划、生态保护红线等法律法规要求',
-                '项目边界内的土地权属清晰，无权属争议',
-                '造林活动不属于湿地、泥炭地等特殊生态系统的转化'
+                '适用于乔木、竹子和灌木造林，包括防护林、特种用途林、用材林',
+                '不包括经济林造林、非林地上的通道绿化、城镇村及工矿用地绿化',
+                '项目土地在项目开始前至少三年为不符合森林定义的规划造林地',
+                '单个地块土地连续面积不小于 400 平方米；2019 年（含）之前开始的项目不小于 667 平方米',
+                '项目土地不属于湿地',
+                '不移除原有散生乔木和竹子；原有灌木和胸径小于 2 厘米的竹子移除比例合计不超过地表面积的 20%'
             ],
 
-            baseline: '基线情景为项目活动开始前的土地利用状态延续，即土地保持非林地状态。基线碳排放包括现有植被的自然 decay 排放和土壤碳排放。修订稿允许使用区域缺省值进行基线情景设定，简化了基线论证流程。',
+            baseline: '基线情景为项目开始前的土地利用状态延续，即土地保持非林地状态。基线碳储量按方法学规定的缺省值或实测参数计算。除整地造林外，计入期内不对土壤进行重复扰动；除病（虫）原疫木必要火烧外不允许其他人为火烧。',
 
             carbonPools: [
-                { pool: '地上生物量', method: '蓄积量-生物量扩展因子法', required: true, note: '必须计量' },
+                { pool: '地上生物量', method: '蓄积量—生物量扩展因子法', required: true, note: '必须计量' },
                 { pool: '地下生物量', method: '根茎比法 / 缺省值', required: true, note: '必须计量' },
-                { pool: '枯死木', method: '缺省值法', required: false, note: '可选计量（修订稿简化）' },
-                { pool: '枯落物', method: '缺省值法', required: false, note: '可选计量（修订稿简化）' },
-                { pool: '土壤有机碳', method: 'IPCC缺省值法', required: false, note: '可选计量（修订稿简化）' },
-                { pool: '木竹产品碳库', method: '产品碳储量变化法', required: false, note: '修订稿新增碳库，可选计量' }
+                { pool: '枯死木', method: '按方法学规定', required: false, note: '是否计量以 V02 正文为准' },
+                { pool: '枯落物', method: '按方法学规定', required: false, note: '是否计量以 V02 正文为准' },
+                { pool: '土壤有机碳', method: '按方法学规定', required: false, note: '是否计量以 V02 正文为准' },
+                { pool: '木竹产品碳库', method: '按方法学规定', required: false, note: '是否纳入以 V02 正文为准' }
             ],
 
             monitoring: [
-                '蓄积量监测：采用样地法或遥感+地面校验，监测频率不低于每5年一次',
+                '蓄积量监测：样地法，或遥感影像结合地面样地校验',
                 '树种组成：记录主要造林树种及比例',
                 '生长指标：胸径、树高、密度等林分因子',
-                '碳含率：可使用树种缺省值，或实测获取',
-                '项目边界变化：定期核实项目边界是否发生变更',
-                '扰动事件：记录火灾、病虫害、采伐等导致碳汇变化的事件',
-                '修订稿新增：AI遥感识别+无人机巡检可作为监测手段，降低现场监测频次要求'
+                '碳含率：可采用树种缺省值或实测值',
+                '项目边界：定期核实边界是否发生变更',
+                '扰动事件：记录火灾、病虫害、采伐等导致碳汇变化的事件'
             ],
 
             eligibility: [
-                '项目活动开始时间为2024年1月1日之后',
-                '项目活动开始前项目所在土地为非林地（至少5年）',
-                '造林活动已获得必要的行政审批和许可',
-                '项目边界清晰，土地权属无争议',
-                '修订稿：免除额外性论证要求（原方法学要求进行额外性论证）',
-                '修订稿：允许使用缺省值替代部分实测参数',
-                '项目未在其他减排交易机制下进行重复登记'
+                '申请登记的减排量产生于 2020-09-22 之后',
+                '项目土地权属清晰，具有不动产权属证书、土地承包或流转合同，或林权证',
+                '造林活动符合法律法规、国土空间规划与生态保护红线要求',
+                '项目不会引起项目边界内农业活动（种植、放牧等）的转移，即不发生泄漏',
+                '项目未在其他减排交易机制下重复登记',
+                '项目减排量核算与监测计划符合方法学正文及附录要求'
             ],
 
             keyParams: [
-                { name: '树种含碳率', value: '0.47-0.52', unit: 't C/t dry matter', source: '树种缺省值' },
-                { name: '生物量扩展因子（BEF）', value: '1.30-1.75', unit: '无量纲', source: '按树种查表' },
-                { name: '根茎比（R）', value: '0.17-0.30', unit: '无量纲', source: '按树种查表' },
-                { name: '木材密度（WD）', value: '0.30-0.60', unit: 't/m³', source: '树种缺省值' },
-                { name: '土壤碳储量变化', value: 'IPCC缺省值', unit: 't C/ha/yr', source: '修订稿简化' },
-                { name: '木竹产品碳库', value: '半衰期法', unit: '年', source: '修订稿新增' }
+                { name: '树种含碳率', value: '按树种查表', unit: 't C/t 干物质', source: '方法学附录缺省值' },
+                { name: '生物量扩展因子 BEF', value: '按树种 / 区域查表', unit: '无量纲', source: '方法学附录缺省值' },
+                { name: '根茎比 R', value: '按树种 / 区域查表', unit: '无量纲', source: '方法学附录缺省值' },
+                { name: '木材密度 WD', value: '按树种查表', unit: 't/m³', source: '方法学附录缺省值' },
+                { name: '土壤碳储量变化', value: '按方法学规定取值', unit: 't C/(ha·a)', source: '方法学正文' }
             ],
 
-            revisionHighlights: true
+            revisionHighlights: false
         },
 
         '002': {
-            code: 'CCER-14-002-V01',
-            title: '森林经营碳汇方法学',
+            code: 'CCER-13-001-V01',
+            title: '乔木林经营碳汇方法学',
             status: '现行有效',
             statusType: 'success',
             icon: 'trees',
-            publishDate: '2024年',
+            publishDate: '2026-11-09',
             revisionDate: '—',
             department: '生态环境部',
             docType: 'CCER 方法学',
             version: 'V01',
             isRevision: false,
 
-            overview: '本方法学适用于通过森林经营措施增加森林生态系统碳储量的项目活动。经营措施包括抚育间伐、补植补造、施肥浇水、林分改造等。项目活动须在已有林地上实施，通过改善林分质量提高森林生长量和碳汇能力。',
+            overview: '本方法学于 2026-11-09 随环办气候函〔2026〕428 号发布，适用于通过乔木林经营措施增加森林碳储量的项目活动。在此之前，森林经营类项目长期缺少可用的 CCER 方法学，存量林只能做资源储备；本方法学发布后，抚育间伐、补植补造等经营措施具备了申报路径。',
 
             scope: [
-                '适用于乔木林地（郁闭度≥0.20）上的森林经营碳汇项目',
-                '经营措施包括：抚育间伐、补植补造、施肥浇水、林分改造、森林火灾预防',
-                '项目活动开始前，项目边界内为已成林林地',
+                '适用于现有乔木林的经营增汇项目',
+                '经营措施包括抚育间伐、补植补造、林分改造、森林火灾与病虫害防控等',
+                '项目活动开始前，项目边界内为已成林乔木林地',
                 '经营措施符合国家和地方森林经营规划及相关技术规程',
                 '项目边界内的森林权属清晰，具有合法的林地使用权或所有权',
-                '不包括竹林经营（适用CCER-14-003-V01）'
+                '竹林经营不在本方法学适用范围内，具体以正文界定为准'
             ],
 
-            baseline: '基线情景为项目活动开始前的森林经营状态延续，即维持现有经营水平和措施。基线碳汇量根据项目前林分生长率、自然枯损率等参数计算。项目碳汇量=项目碳储量变化-基线碳储量变化-泄漏排放。',
+            baseline: '基线情景为项目活动开始前的森林经营状态延续，即维持现有经营水平和措施。基线碳汇量依据项目前林分生长率、自然枯损率等参数计算，项目碳汇量为项目碳储量变化减基线碳储量变化再减泄漏排放，具体公式以正文为准。',
 
             carbonPools: [
-                { pool: '地上生物量', method: '蓄积量-生物量扩展因子法', required: true, note: '必须计量' },
+                { pool: '地上生物量', method: '蓄积量—生物量扩展因子法', required: true, note: '必须计量' },
                 { pool: '地下生物量', method: '根茎比法 / 缺省值', required: true, note: '必须计量' },
-                { pool: '枯死木', method: '固定样地法', required: false, note: '可选计量' },
-                { pool: '枯落物', method: '收获法', required: false, note: '可选计量' },
-                { pool: '土壤有机碳', method: 'IPCC缺省值法', required: false, note: '可选计量' },
-                { pool: '木竹产品碳库', method: '不适用', required: false, note: '本方法学不涉及' }
+                { pool: '枯死木', method: '固定样地法', required: false, note: '是否计量以正文为准' },
+                { pool: '枯落物', method: '按方法学规定', required: false, note: '是否计量以正文为准' },
+                { pool: '土壤有机碳', method: '按方法学规定', required: false, note: '是否计量以正文为准' }
             ],
 
             monitoring: [
-                '蓄积量监测：固定样地法，样地数量根据面积和变异系数确定',
+                '蓄积量监测：固定样地法，样地数量按面积与变异系数确定',
                 '林分因子：胸径、树高、株数、树种组成等',
-                '抚育措施记录：间伐强度、补植数量、施肥量等',
-                '自然枯损监测：记录枯死木蓄积量变化',
-                '项目边界监测：核实边界变化',
-                '扰动监测：火灾、病虫害、非法采伐等事件',
-                '监测频率：每5年至少进行一次碳储量的测量和计算'
+                '经营措施记录：间伐强度、补植数量、抚育次数等',
+                '自然枯损：记录枯死木蓄积量变化',
+                '项目边界：核实边界是否发生变更',
+                '扰动事件：火灾、病虫害、非法采伐等'
             ],
 
             eligibility: [
-                '项目活动开始前项目边界内为已成林乔木林地',
-                '项目活动具有增加碳汇的目的和效果',
-                '需进行额外性论证（投资障碍分析或普遍性分析）',
-                '经营措施符合《森林采伐更新管理办法》等相关规定',
+                '项目活动开始前，项目边界内为已成林乔木林地',
+                '项目活动具有增加碳汇的明确目的和效果',
+                '经营措施符合森林采伐更新管理等相关规定',
                 '项目实施单位具有合法的林地使用权',
                 '项目未在其他减排机制下重复登记',
-                '项目活动不违反生态保护红线等法律法规'
+                '项目活动不违反生态保护红线等法律法规要求'
             ],
 
             keyParams: [
-                { name: '树种含碳率', value: '0.47-0.52', unit: 't C/t dry matter', source: '树种缺省值' },
-                { name: '生物量扩展因子（BEF）', value: '1.30-1.75', unit: '无量纲', source: '按树种查表' },
-                { name: '根茎比（R）', value: '0.17-0.30', unit: '无量纲', source: '按树种查表' },
-                { name: '木材密度（WD）', value: '0.30-0.60', unit: 't/m³', source: '树种缺省值' },
-                { name: '自然枯损率', value: '0.5-2.0', unit: '%/年', source: '按区域查表' },
-                { name: '间伐强度', value: '10-30', unit: '%', source: '项目实测' }
+                { name: '树种含碳率', value: '按树种查表', unit: 't C/t 干物质', source: '方法学附录缺省值' },
+                { name: '生物量扩展因子 BEF', value: '按树种 / 区域查表', unit: '无量纲', source: '方法学附录缺省值' },
+                { name: '根茎比 R', value: '按树种 / 区域查表', unit: '无量纲', source: '方法学附录缺省值' },
+                { name: '自然枯损率', value: '按区域查表', unit: '%/年', source: '方法学附录 / 地方参数' },
+                { name: '间伐强度', value: '项目实测', unit: '%', source: '作业设计文件' }
             ],
 
             revisionHighlights: false
         },
 
         '003': {
-            code: 'CCER-14-003-V01',
-            title: '竹林碳汇方法学',
+            code: 'CCER-14-002-V02',
+            title: '红树林营造方法学',
             status: '现行有效',
             statusType: 'success',
-            icon: 'sprout',
-            publishDate: '2024年',
-            revisionDate: '—',
+            icon: 'waves',
+            publishDate: '2023-10-24（V01）',
+            revisionDate: '2026-10-10（V02）',
             department: '生态环境部',
             docType: 'CCER 方法学',
-            version: 'V01',
+            version: 'V02',
             isRevision: false,
 
-            overview: '本方法学适用于以竹类植物为主要经营对象的造林和经营项目。涵盖毛竹（散生竹）、丛生竹等主要竹种，通过竹林的新造、经营和采伐管理，实现竹林生态系统碳储量的净增加。竹林生长速度快、碳积累周期短，是优质碳汇来源。',
+            overview: '本方法学适用于宜林滩涂上的红树林营造项目。V01 随首批 4 项方法学于 2023-10-24 发布，V02 于 2026-10-10 发布。红树林是典型的蓝碳生态系统，单位面积碳汇能力强，但项目受海洋生态保护红线与用海审批约束较强。',
 
             scope: [
-                '适用于毛竹、慈竹、雷竹等主要竹种的造林和经营项目',
-                '造林项目：项目活动前土地为非竹林用地',
-                '经营项目：项目活动前为已有竹林，通过经营措施提升碳储量',
-                '竹林面积不低于最小面积要求（建议≥1公顷）',
-                '项目边界内竹种明确，林分结构清晰',
-                '竹材采伐利用须符合可持续采伐原则'
+                '适用于宜林滩涂上的红树林营造活动',
+                '项目选址须符合海洋生态保护红线、国土空间规划与湿地保护要求',
+                '项目边界内滩涂权属或使用手续清晰',
+                '造林活动不损害既有红树林与重要湿地生态功能',
+                '具体树种、初植密度与验收标准以正文及附录为准'
             ],
 
-            baseline: '基线情景根据项目类型确定：造林项目基线为项目前土地利用状态延续；经营项目基线为现有竹林经营状态延续。竹林碳汇量核算包括竹林地上的活立竹生物量碳储量变化、竹材产品碳库（如适用）。',
+            baseline: '基线情景为项目开始前滩涂的原有状态延续。基线碳储量与排放按方法学规定计算，项目碳汇量为营造红树林后的碳储量净变化，扣除泄漏与项目排放，具体以正文公式为准。',
 
             carbonPools: [
-                { pool: '竹秆生物量', method: '胸径-生物量方程法', required: true, note: '必须计量，核心碳库' },
-                { pool: '竹枝竹叶生物量', method: '比例估算法', required: true, note: '必须计量' },
-                { pool: '地下鞭根系统', method: '根茎比法', required: true, note: '必须计量' },
-                { pool: '土壤有机碳', method: 'IPCC缺省值法', required: false, note: '可选计量' },
-                { pool: '竹材产品碳库', method: '半衰期法', required: false, note: '可选计量' },
-                { pool: '枯落物', method: '收获法', required: false, note: '可选计量' }
+                { pool: '地上生物量', method: '按方法学规定', required: true, note: '必须计量' },
+                { pool: '地下生物量', method: '按方法学规定', required: true, note: '必须计量' },
+                { pool: '土壤有机碳', method: '分层采样 / 缺省值', required: true, note: '蓝碳核心碳库' },
+                { pool: '枯落物', method: '按方法学规定', required: false, note: '是否计量以正文为准' }
             ],
 
             monitoring: [
-                '竹秆胸径和高度：固定样地测量，样地面积不小于400㎡',
-                '立竹密度：记录单位面积立竹株数',
-                '竹龄结构：按1-5年生竹龄分级记录',
-                '采伐量记录：竹材采伐量、竹笋采收量',
-                '竹鞭根系：定期采样测量（可选）',
-                '碳含率：可使用竹种缺省值（0.46-0.50）',
-                '监测频率：毛竹每2年（大小年）、丛生竹每3年'
+                '造林面积与成活率：按小班核实',
+                '林分结构：树种组成、株数、树高、冠幅',
+                '土壤有机碳：按方法学规定的分层采样方案',
+                '项目边界：核实是否发生变更',
+                '扰动事件：台风、病虫害、人为破坏等',
+                '监测频次：以正文规定为准'
             ],
 
             eligibility: [
-                '造林项目：项目活动开始前为非竹林用地（至少5年）',
-                '经营项目：项目活动开始前为已有竹林',
-                '竹种为毛竹、慈竹、雷竹等主要经济竹种',
-                '需进行额外性论证',
-                '竹林经营符合可持续采伐原则，采伐量不超过生长量',
-                '竹材利用应具有清晰的产业链记录',
-                '项目未在其他减排机制下重复登记'
+                '项目活动符合海洋生态保护红线与湿地保护要求',
+                '用海、用地手续齐全',
+                '项目边界清晰，权属或使用权无争议',
+                '造林活动具有增加碳汇的明确目的',
+                '项目未在其他减排机制下重复登记',
+                '其他合格性条件以正文为准'
             ],
 
             keyParams: [
-                { name: '竹秆含碳率', value: '0.46-0.50', unit: 't C/t dry matter', source: '竹种缺省值' },
-                { name: '竹秆密度', value: '0.60-0.80', unit: 't/m³', source: '竹种缺省值' },
-                { name: '竹枝叶比例', value: '0.15-0.25', unit: '比例', source: '按竹种查表' },
-                { name: '地下/地上比', value: '0.40-0.60', unit: '比例', source: '按竹种查表' },
-                { name: '毛竹生长率', value: '15-25', unit: 't/ha/yr', source: '区域平均值' },
-                { name: '竹材半衰期', value: '10-15', unit: '年', source: 'IPCC缺省值' }
+                { name: '红树林树种参数', value: '按树种查表', unit: '—', source: '方法学附录' },
+                { name: '土壤有机碳密度', value: '分层采样实测 / 缺省值', unit: 't C/ha', source: '方法学附录' },
+                { name: '初植密度', value: '按作业设计', unit: '株/亩', source: '作业设计文件' }
             ],
 
             revisionHighlights: false
         },
 
         '004': {
-            code: 'CCER-14-004-V01',
-            title: '草地碳汇方法学',
+            code: 'CCER-14-003-V01',
+            title: '滨海盐沼植被修复方法学',
             status: '现行有效',
             statusType: 'success',
-            icon: 'leaf',
-            publishDate: '2024年',
+            icon: 'sprout',
+            publishDate: '已发布',
             revisionDate: '—',
             department: '生态环境部',
             docType: 'CCER 方法学',
             version: 'V01',
             isRevision: false,
 
-            overview: '本方法学适用于通过草地管理措施增加草地生态系统碳储量的项目活动。管理措施包括退化草原修复、人工种草、放牧管理优化、草地施肥等。草原是我国面积最大的陆地生态系统，草地碳汇潜力巨大，主要碳库为土壤有机碳。',
+            overview: '本方法学适用于滨海盐沼退化生境的植被修复增汇项目。盐沼与红树林、海草床同属滨海蓝碳生态系统，核心碳库为土壤有机碳。本页仅作适用性索引，核算参数以生态环境部正式文本为准。',
 
             scope: [
-                '适用于天然草地、人工草地上的碳汇项目',
-                '管理措施包括：退化草原修复、人工种草、放牧管理优化、草地施肥',
-                '项目活动开始前为草地状态（含退化草地）',
-                '项目区域符合国家草原保护修复规划',
-                '草地权属清晰或具有合法使用经营权',
-                '不包括湿地草地、泥炭地草地（IPCC特殊生态系统）'
+                '适用于滨海盐沼退化生境的植被修复活动',
+                '项目选址须符合海洋生态保护红线与湿地保护要求',
+                '项目边界内权属或使用手续清晰',
+                '修复活动不损害既有湿地生态功能'
             ],
 
-            baseline: '基线情景为项目活动开始前的草地管理状态延续，即维持现有草地退化或正常经营水平。草地碳汇主要来自土壤有机碳储量增加和地上地下生物量增加。基线排放包括过度放牧导致的草地退化排放。',
+            baseline: '基线情景为项目开始前退化盐沼状态延续。碳汇量按修复后碳储量净变化核算，扣除泄漏与项目排放，具体公式以正文为准。',
 
             carbonPools: [
-                { pool: '地上生物量', method: '收获法 / 遥感估算法', required: true, note: '必须计量' },
-                { pool: '地下生物量', method: '根茎比法', required: true, note: '必须计量，草地核心碳库' },
-                { pool: '土壤有机碳', method: '土钻采样法 / IPCC缺省值', required: true, note: '必须计量，草地主要碳库' },
-                { pool: '枯落物', method: '收获法', required: false, note: '可选计量' },
-                { pool: '木竹产品碳库', method: '不适用', required: false, note: '不涉及' },
-                { pool: '枯死木', method: '不适用', required: false, note: '不涉及' }
+                { pool: '植被生物量', method: '按方法学规定', required: true, note: '必须计量' },
+                { pool: '土壤有机碳', method: '分层采样 / 缺省值', required: true, note: '蓝碳核心碳库' },
+                { pool: '枯落物', method: '按方法学规定', required: false, note: '以正文为准' }
             ],
 
             monitoring: [
-                '地上生物量：收获法采样或遥感反演+地面校准',
-                '地下生物量：根茎比法，按草种类型查取系数',
-                '土壤有机碳：分层土钻采样，深度0-30cm和30-60cm',
-                '植被盖度和草群高度：样方法测量',
-                '放牧强度记录：载畜量、放牧时间',
-                '土壤容重和砾石含量：采样分析',
-                '监测频率：每3-5年进行一次全面测量',
-                '土壤采样点数量根据面积和变异系数确定'
+                '修复面积与植被盖度：按小班核实',
+                '土壤有机碳：按方法学规定分层采样',
+                '项目边界与扰动事件',
+                '监测频次以正文规定为准'
             ],
 
             eligibility: [
-                '项目活动开始前项目区域为草地（含退化草地）',
-                '项目活动具有增加草地碳储量的明确目的',
-                '需进行额外性论证（障碍分析或普遍性分析）',
-                '草地管理措施符合《草原法》及相关规划要求',
-                '项目区域不在生态保护红线禁止开发区内',
-                '草地权属清晰或具有合法使用经营权',
+                '项目符合海洋生态保护红线与湿地保护要求',
+                '用海、用地手续齐全',
+                '项目边界清晰，权属无争议',
                 '项目未在其他减排机制下重复登记'
             ],
 
             keyParams: [
-                { name: '草地含碳率', value: '0.45', unit: 't C/t dry matter', source: 'IPCC缺省值' },
-                { name: '根茎比（草本）', value: '3.0-5.0', unit: '比例', source: '按草种查表' },
-                { name: '土壤有机碳密度', value: '变异较大', unit: 't C/ha', source: '分层采样实测' },
-                { name: '土壤容重', value: '1.0-1.5', unit: 'g/cm³', source: '采样实测' },
-                { name: '植被盖度', value: '项目实测', unit: '%', source: '样方法测量' },
-                { name: '载畜量基准', value: '区域平均值', unit: '羊单位/ha', source: '统计年鉴' }
+                { name: '核算参数', value: '详见正式文本', unit: '—', source: '方法学正文及附录' }
+            ],
+
+            revisionHighlights: false
+        },
+
+        '005': {
+            code: 'CCER-14-004-V01',
+            title: '海草床植被修复方法学',
+            status: '现行有效',
+            statusType: 'success',
+            icon: 'droplet',
+            publishDate: '已发布',
+            revisionDate: '—',
+            department: '生态环境部',
+            docType: 'CCER 方法学',
+            version: 'V01',
+            isRevision: false,
+
+            overview: '本方法学适用于海草床退化生境的修复增汇项目。海草床是三大滨海蓝碳生态系统之一，需同步满足海洋生态与用海管理要求。本页仅作适用性索引，核算参数以正式文本为准。',
+
+            scope: [
+                '适用于海草床退化生境的修复活动',
+                '项目选址须符合海洋生态保护红线与用海管理要求',
+                '项目边界内权属或使用手续清晰',
+                '修复活动不损害既有海洋生态功能'
+            ],
+
+            baseline: '基线情景为项目开始前退化海草床状态延续。碳汇量按修复后碳储量净变化核算，扣除泄漏与项目排放，具体以正文为准。',
+
+            carbonPools: [
+                { pool: '海草植被生物量', method: '按方法学规定', required: true, note: '必须计量' },
+                { pool: '沉积物有机碳', method: '分层采样 / 缺省值', required: true, note: '蓝碳核心碳库' }
+            ],
+
+            monitoring: [
+                '修复面积与盖度：按样区核实',
+                '沉积物有机碳：按方法学规定采样',
+                '项目边界与扰动事件'
+            ],
+
+            eligibility: [
+                '项目符合海洋生态保护红线与用海管理要求',
+                '用海手续齐全',
+                '项目边界清晰，权属无争议',
+                '项目未在其他减排机制下重复登记'
+            ],
+
+            keyParams: [
+                { name: '核算参数', value: '详见正式文本', unit: '—', source: '方法学正文及附录' }
+            ],
+
+            revisionHighlights: false
+        },
+
+        '006': {
+            code: 'CCER-14-005-V01',
+            title: '淤地坝碳汇方法学',
+            status: '现行有效',
+            statusType: 'success',
+            icon: 'mountain',
+            publishDate: '已发布',
+            revisionDate: '—',
+            department: '生态环境部',
+            docType: 'CCER 方法学',
+            version: 'V01',
+            isRevision: false,
+
+            overview: '本方法学适用于淤地坝建设与管护形成的碳汇，主要面向黄土高原等重点水土流失治理区域。淤地坝通过拦沙淤地、植被恢复形成碳汇，属生态修复类项目。本页仅作适用性索引，核算参数以正式文本为准。',
+
+            scope: [
+                '适用于淤地坝建设与管护形成的碳汇项目',
+                '主要面向黄土高原等重点水土流失治理区域',
+                '项目须符合水土保持规划与相关技术标准',
+                '项目边界与权属清晰'
+            ],
+
+            baseline: '基线情景为项目开始前沟道与坡面状态延续。碳汇量按淤地造地及植被恢复引起的碳储量变化核算，具体以正文为准。',
+
+            carbonPools: [
+                { pool: '植被生物量', method: '按方法学规定', required: true, note: '必须计量' },
+                { pool: '土壤有机碳', method: '按方法学规定', required: true, note: '核心碳库' }
+            ],
+
+            monitoring: [
+                '淤地面积与坝体运行状况',
+                '植被恢复情况与盖度',
+                '土壤有机碳：按方法学规定采样',
+                '监测频次以正文规定为准'
+            ],
+
+            eligibility: [
+                '项目符合水土保持规划与技术标准',
+                '项目边界清晰，权属无争议',
+                '项目未在其他减排机制下重复登记',
+                '其他条件以正文为准'
+            ],
+
+            keyParams: [
+                { name: '核算参数', value: '详见正式文本', unit: '—', source: '方法学正文及附录' }
             ],
 
             revisionHighlights: false

@@ -1,0 +1,317 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>CCER 项目可行性初筛意见书</title>
+<style>
+    :root{
+        --ink:#1a1a1a; --ink-2:#3f3f46; --ink-3:#71717a;
+        --line:#d4d4d8; --line-2:#e4e4e7;
+        --brand:#0F766E; --brand-light:#F0FDFA;
+        --warn:#B45309; --warn-bg:#FFFBEB; --warn-line:#FCD34D;
+        --ok:#065F46; --ok-bg:#ECFDF5; --ok-line:#6EE7B7;
+        --no:#991B1B; --no-bg:#FEF2F2; --no-line:#FCA5A5;
+    }
+    *{box-sizing:border-box;margin:0;padding:0;}
+    body{
+        background:#F4F4F5;
+        color:var(--ink);
+        font-family:"PingFang SC","Microsoft YaHei","Source Han Sans SC",system-ui,sans-serif;
+        font-size:14px; line-height:1.75;
+        -webkit-font-smoothing:antialiased;
+    }
+    .toolbar{
+        position:sticky; top:0; z-index:9;
+        background:rgba(255,255,255,.92); backdrop-filter:blur(8px);
+        border-bottom:1px solid var(--line-2);
+        padding:10px 20px;
+        display:flex; align-items:center; justify-content:space-between; gap:12px;
+    }
+    .toolbar .left{font-size:13px;color:var(--ink-3);}
+    .toolbar .btns{display:flex;gap:8px;}
+    .btn{
+        border:1px solid var(--line); background:#fff; color:var(--ink);
+        padding:8px 16px; border-radius:8px; font-size:13px; font-weight:600;
+        cursor:pointer; text-decoration:none; display:inline-flex; align-items:center; gap:6px;
+    }
+    .btn:hover{border-color:var(--brand); color:var(--brand);}
+    .btn.primary{background:var(--brand); border-color:var(--brand); color:#fff;}
+    .btn.primary:hover{background:#115E59; color:#fff;}
+
+    .sheet{
+        width:210mm; min-height:297mm;
+        margin:24px auto; padding:18mm 16mm 14mm;
+        background:#fff;
+        box-shadow:0 2px 24px rgba(0,0,0,.07);
+        position:relative;
+    }
+
+    /* 抬头 */
+    .doc-head{border-bottom:2px solid var(--ink); padding-bottom:14px; margin-bottom:6px;}
+    .doc-kicker{font-size:11px; letter-spacing:1.2px; color:var(--ink-3); margin-bottom:8px;}
+    .doc-title{font-size:25px; font-weight:800; letter-spacing:1px; line-height:1.35;}
+    .doc-sub{font-size:13px; color:var(--ink-2); margin-top:8px;}
+    .doc-meta{
+        display:flex; justify-content:space-between; gap:16px;
+        font-size:12px; color:var(--ink-3);
+        padding:8px 0 0; margin-bottom:22px; border-bottom:1px solid var(--line-2); padding-bottom:8px;
+    }
+
+    h2{
+        font-size:15px; font-weight:700; letter-spacing:.5px;
+        margin:26px 0 12px; padding-left:10px;
+        border-left:3px solid var(--brand); line-height:1.3;
+    }
+    h2 .no{color:var(--brand); margin-right:6px; font-variant-numeric:tabular-nums;}
+
+    table{width:100%; border-collapse:collapse; font-size:13px;}
+    th,td{border:1px solid var(--line); padding:8px 10px; text-align:left; vertical-align:top;}
+    th{background:#FAFAFA; font-weight:600; width:23%; color:var(--ink-2);}
+    td{color:var(--ink);}
+
+    .kpis{display:grid; grid-template-columns:repeat(3,1fr); gap:12px; margin:4px 0 8px;}
+    .kpi{border:1px solid var(--line); border-radius:6px; padding:14px 16px;}
+    .kpi .k{font-size:12px; color:var(--ink-3); margin-bottom:6px;}
+    .kpi .v{font-size:23px; font-weight:800; color:var(--brand); font-variant-numeric:tabular-nums; line-height:1.2;}
+    .kpi .u{font-size:12px; font-weight:500; color:var(--ink-3); margin-left:3px;}
+
+    .verdict{
+        border:1px solid var(--line); border-left-width:4px; border-radius:4px;
+        padding:14px 16px; margin:14px 0 4px;
+    }
+    .verdict .t{font-size:15px; font-weight:800; margin-bottom:4px;}
+    .verdict .d{font-size:13px; color:var(--ink-2);}
+    .verdict.ok{background:var(--ok-bg); border-color:var(--ok-line); border-left-color:var(--ok);}
+    .verdict.ok .t{color:var(--ok);}
+    .verdict.warn{background:var(--warn-bg); border-color:var(--warn-line); border-left-color:var(--warn);}
+    .verdict.warn .t{color:var(--warn);}
+    .verdict.no{background:var(--no-bg); border-color:var(--no-line); border-left-color:var(--no);}
+    .verdict.no .t{color:var(--no);}
+
+    ul.plain{list-style:none;}
+    ul.plain li{position:relative; padding-left:16px; margin-bottom:7px; font-size:13px; color:var(--ink-2);}
+    ul.plain li::before{
+        content:""; position:absolute; left:2px; top:9px;
+        width:5px; height:5px; border-radius:50%; background:var(--brand); opacity:.7;
+    }
+
+    .steps{display:grid; grid-template-columns:repeat(4,1fr); gap:10px; margin-top:6px;}
+    .step{border:1px solid var(--line); border-radius:6px; padding:12px 12px 14px;}
+    .step .n{font-size:11px; color:var(--brand); font-weight:700; letter-spacing:1px; margin-bottom:6px;}
+    .step .h{font-size:13px; font-weight:700; margin-bottom:4px;}
+    .step .p{font-size:12px; color:var(--ink-3); line-height:1.6;}
+
+    .note{
+        margin-top:10px; padding:12px 14px; background:#FAFAFA;
+        border:1px solid var(--line-2); border-radius:4px;
+        font-size:12px; color:var(--ink-3); line-height:1.8;
+    }
+    .note b{color:var(--ink-2);}
+
+    .disclaimer{margin-top:26px; font-size:11.5px; color:var(--ink-3); line-height:1.9;}
+    .sign{
+        margin-top:26px; padding-top:14px; border-top:1px solid var(--line-2);
+        display:flex; justify-content:space-between; align-items:flex-end; gap:20px;
+    }
+    .sign .l{font-size:12px; color:var(--ink-2); line-height:1.9;}
+    .sign .l b{font-size:13px;}
+    .sign .r{text-align:right; font-size:11px; color:var(--ink-3); line-height:1.9;}
+
+    .empty{
+        width:210mm; margin:60px auto; padding:40px; background:#fff;
+        text-align:center; color:var(--ink-3); box-shadow:0 2px 24px rgba(0,0,0,.07);
+    }
+
+    @media print{
+        body{background:#fff; font-size:11.5px; line-height:1.58;}
+        .toolbar{display:none;}
+        .sheet{width:auto; min-height:0; margin:0; padding:0; box-shadow:none;}
+        @page{size:A4; margin:14mm 14mm 11mm;}
+        .doc-title{font-size:21px;}
+        .doc-sub{font-size:12px; margin-top:5px;}
+        .doc-meta{margin-bottom:10px; padding-bottom:5px; font-size:10.5px;}
+        h2{font-size:13px; margin:9px 0 5px; page-break-after:avoid;}
+        th,td{padding:3px 7px; font-size:11px; line-height:1.5;}
+        .kpis{gap:9px; margin-bottom:4px;}
+        .kpi{padding:9px 12px;}
+        .kpi .k{font-size:11px; margin-bottom:3px;}
+        .kpi .v{font-size:17px;}
+        .note{margin-top:6px; padding:6px 9px; font-size:10.5px; line-height:1.55;}
+        .verdict{padding:8px 11px; margin:7px 0 2px;}
+        .verdict .t{font-size:13.5px;}
+        .verdict .d{font-size:11.5px;}
+        ul.plain li{margin-bottom:4px; font-size:11.5px;}
+        .steps{page-break-inside:avoid; gap:8px;}
+        .step{padding:7px 9px 8px;}
+        .step .h{font-size:12px;}
+        .step .p{font-size:11px;}
+        .disclaimer{margin-top:10px; font-size:10px; line-height:1.6;}
+        .sign{margin-top:10px; padding-top:8px;}
+        .sign .l{font-size:11px;}
+        .sign .r{font-size:10.5px;}
+    }
+</style>
+</head>
+<body>
+
+<div class="toolbar">
+    <div class="left">初筛意见书 · 可直接打印或另存为 PDF</div>
+    <div class="btns">
+        <a class="btn" href="screening.html">重新测算</a>
+        <button class="btn" id="btnCopy">复制本页链接</button>
+        <button class="btn primary" onclick="window.print()">打印 / 存 PDF</button>
+    </div>
+</div>
+
+<div id="app"></div>
+
+<script>
+(function(){
+    var TYPE = {
+        afforest:{label:'人工造林', method:'CCER-14-001-V02', mname:'造林碳汇', note:'适用于乔木、竹子和灌木造林，不含经济林、非林地通道绿化及城镇村与工矿用地绿化。'},
+        bamboo:{label:'竹林开发', method:'CCER-14-001-V02', mname:'造林碳汇（含竹林）', note:'竹林造林纳入造林碳汇方法学的乔木、竹子和灌木造林范围。'},
+        mangrove:{label:'红树林营造', method:'CCER-14-002-V02', mname:'红树林营造', note:'适用于宜林滩涂上的红树林营造，须符合海洋生态保护红线与用海政策。'},
+        'forest-mgmt':{label:'乔木林经营', method:'CCER-13-001-V01', mname:'乔木林经营碳汇', note:'适用于现有乔木林的经营增汇（抚育间伐、补植补造、林分改造等）。'}
+    };
+
+    function parseHash(){
+        var h = location.hash.replace(/^#/, '');
+        var o = {};
+        h.split('&').forEach(function(kv){
+            if(!kv) return;
+            var i = kv.indexOf('=');
+            o[decodeURIComponent(kv.slice(0,i))] = decodeURIComponent(kv.slice(i+1));
+        });
+        return o;
+    }
+
+    var q = parseHash();
+    var type = q.t || '';
+    var T = TYPE[type];
+    var app = document.getElementById('app');
+
+    if(!T || !q.a){
+        app.innerHTML = '<div class="empty"><p style="font-size:15px;margin-bottom:10px;">没有可用的测算参数</p><p style="font-size:13px;">请先回到初筛页填写条件并重新生成。</p><p style="margin-top:18px;"><a class="btn primary" href="screening.html">去测算</a></p></div>';
+        return;
+    }
+
+    var region = q.r === 'north' ? 'north' : 'south';
+    var area = parseFloat(q.a) || 0;
+    var rate = parseFloat(q.q) || 0;
+    var price = parseFloat(q.p) || 0;
+    var titleOk = q.ti === '1';
+    var dateStr = q.d || '';
+
+    var vol = area * rate;
+    var rev = vol * price / 10000;
+
+    // 判定
+    var level, vTitle, vDesc;
+    if(type === 'mangrove' && region === 'north'){
+        level='no'; vTitle='暂不建议：红树林不适宜北方';
+        vDesc='红树林仅分布于南方沿海，北方区域不具备红树林营造的自然条件。';
+    } else if(!titleOk){
+        level='no'; vTitle='暂不建议：请先解决土地权属';
+        vDesc='林权不清或有争议是 CCER 项目驳回的高频原因。建议先完成确权或争议调处，再启动项目开发。';
+    } else if(dateStr && dateStr < '2020-09-22'){
+        level='no'; vTitle='暂不符合：减排量时间窗口';
+        vDesc='CCER 要求申请登记的减排量产生于 2020-09-22 之后，本项目时间早于窗口。';
+    } else if(area < 1000){
+        level='warn'; vTitle='有条件可行：规模偏小';
+        vDesc='面积小于 1000 亩时，审定、核查等固定开发成本分摊偏高。建议联合周边地块打包开发，或先做详细成本测算。';
+    } else {
+        level='ok'; vTitle='初步可行：建议进入基线调查';
+        vDesc='填写的基本条件符合 CCER 项目开发要求，下一步建议开展基线调查并编制项目设计文件（PDD）。';
+    }
+
+    var now = new Date();
+    var pad = function(n){ return n<10? '0'+n : ''+n; };
+    var dateCn = now.getFullYear()+'年'+(now.getMonth()+1)+'月'+now.getDate()+'日';
+    var docNo = 'CCER-PS-' + now.getFullYear() + pad(now.getMonth()+1) + pad(now.getDate()) + '-' + pad(now.getHours()) + pad(now.getMinutes());
+
+    var risks = [];
+    if(type === 'forest-mgmt'){
+        risks.push('<b>测算口径：</b>经营类项目的碳汇量取决于基线林分状态与经营强度，本意见书按“面积 × 增汇系数”粗估，实际须以基线调查与作业设计为准。');
+    }
+    risks.push('<b>额外性与合规：</b>额外性认定、碳库选择、缺省参数取值，一律以所适用方法学正文及附录为准，本意见书不作替代。');
+    if(level !== 'no'){
+        risks.push('<b>开发周期：</b>从基线调查到首期减排量签发通常 12–18 个月，需预留第三方审定与核查费用。');
+        risks.push('<b>价格波动：</b>测算单价取 ' + price.toFixed(2) + ' 元/吨，CCER 价格受供需与政策影响，交易环节建议约定锁价或分批挂单。');
+        if(area < 5000){
+            risks.push('<b>规模经济：</b>单项目面积 ' + area.toLocaleString('zh-CN') + ' 亩，审定核查固定成本占比偏高，建议核算单吨开发成本后再决策。');
+        }
+    } else {
+        risks.push('<b>前置条件：</b>先解决上一条结论中的问题，再重新测算，避免在不可行方向投入前期费用。');
+    }
+
+    var html = ''
+    + '<div class="sheet">'
+    +   '<div class="doc-head">'
+    +     '<div class="doc-kicker">CCER 项目可行性初筛</div>'
+    +     '<div class="doc-title">项目可行性初筛意见书</div>'
+    +     '<div class="doc-sub">' + T.label + ' · ' + (region==='south'?'南方':'北方') + ' · ' + area.toLocaleString('zh-CN') + ' 亩</div>'
+    +   '</div>'
+    +   '<div class="doc-meta"><span>编号：' + docNo + '</span><span>生成日期：' + dateCn + '</span><span>编制：AI 智能碳汇管理平台</span></div>'
+
+    +   '<h2><span class="no">一</span>项目概况</h2>'
+    +   '<table>'
+    +     '<tr><th>项目类型</th><td>' + T.label + '</td></tr>'
+    +     '<tr><th>所在区域</th><td>' + (region==='south'?'南方':'北方') + '</td></tr>'
+    +     '<tr><th>用地规模</th><td>' + area.toLocaleString('zh-CN') + ' 亩</td></tr>'
+    +     '<tr><th>土地权属</th><td>' + (titleOk?'清晰':'不清晰 / 有争议') + '</td></tr>'
+    +     '<tr><th>造林 / 开工时间</th><td>' + (dateStr || '未填写') + '</td></tr>'
+    +     '<tr><th>测算单价</th><td>' + price.toFixed(2) + ' 元/吨（初筛时行情，可自行调整）</td></tr>'
+    +   '</table>'
+
+    +   '<h2><span class="no">二</span>初步测算</h2>'
+    +   '<div class="kpis">'
+    +     '<div class="kpi"><div class="k">预计年碳汇量</div><div class="v">' + (level==='no'?'—':Math.round(vol).toLocaleString('zh-CN')) + '<span class="u">吨 CO₂e/年</span></div></div>'
+    +     '<div class="kpi"><div class="k">测算单价</div><div class="v">' + price.toFixed(2) + '<span class="u">元/吨</span></div></div>'
+    +     '<div class="kpi"><div class="k">预计年收益</div><div class="v">' + (level==='no'?'—':rev.toFixed(1)) + '<span class="u">万元/年</span></div></div>'
+    +   '</div>'
+    +   '<div class="note">测算口径：年碳汇量 = 面积 ' + area.toLocaleString('zh-CN') + ' 亩 × 增汇系数 ' + rate + ' 吨/亩/年；年收益 = 年碳汇量 × 单价 ÷ 10000。增汇系数为行业交流参考值，非实测值。</div>'
+    +   '<div class="verdict ' + level + '"><div class="t">' + vTitle + '</div><div class="d">' + vDesc + '</div></div>'
+
+    +   '<h2><span class="no">三</span>适用方法学</h2>'
+    +   '<table>'
+    +     '<tr><th>方法学编号</th><td>' + T.method + '</td></tr>'
+    +     '<tr><th>方法学名称</th><td>' + T.mname + '</td></tr>'
+    +     '<tr><th>适用范围</th><td>' + T.note + '</td></tr>'
+    +     '<tr><th>版本提示</th><td>造林碳汇与红树林营造已于 2026-10-10 更新至 V02；乔木林经营碳汇于 2026-11-09 发布。申报时请核对现行版本。</td></tr>'
+    +   '</table>'
+
+    +   '<h2><span class="no">四</span>风险与前置条件</h2>'
+    +   '<ul class="plain">' + risks.map(function(r){ return '<li>' + r + '</li>'; }).join('') + '</ul>'
+
+    +   '<h2><span class="no">五</span>建议路径</h2>'
+    +   '<div class="steps">'
+    +     '<div class="step"><div class="n">STEP 01</div><div class="h">资源清查</div><div class="p">地块边界、权属、林分因子摸底，形成项目清单。</div></div>'
+    +     '<div class="step"><div class="n">STEP 02</div><div class="h">基线调查</div><div class="p">按方法学要求布设样地，编制项目设计文件 PDD。</div></div>'
+    +     '<div class="step"><div class="n">STEP 03</div><div class="h">第三方审定</div><div class="p">委托具备资质的审定机构出具审定报告。</div></div>'
+    +     '<div class="step"><div class="n">STEP 04</div><div class="h">登记与签发</div><div class="p">项目登记、监测报告核查、减排量签发与交易。</div></div>'
+    +   '</div>'
+
+    +   '<div class="disclaimer"><b>免责声明：</b>本意见书依据填写信息与方法学公开适用范围自动生成，用于项目可行性初步判断，不构成投资建议、项目开发承诺或审定核查结论。碳汇量、收益均为匡算值，最终以第三方审定核查结果为准。方法学条款以生态环境部正式发布文本为准。</div>'
+
+    +   '<div class="sign">'
+    +     '<div class="l"><b>获取核校版与开发路径建议</b><br>公众号：小宋的环保笔记（后台留言）<br>邮箱：jinghao.song@gmail.com</div>'
+    +     '<div class="r">AI 智能碳汇管理平台<br>' + dateCn + '</div>'
+    +   '</div>'
+    + '</div>';
+
+    app.innerHTML = html;
+
+    document.getElementById('btnCopy').onclick = function(){
+        var btn = this;
+        navigator.clipboard.writeText(location.href).then(function(){
+            btn.textContent = '已复制';
+            setTimeout(function(){ btn.textContent = '复制本页链接'; }, 1600);
+        }).catch(function(){
+            prompt('复制本页链接：', location.href);
+        });
+    };
+})();
+</script>
+</body>
+</html>
